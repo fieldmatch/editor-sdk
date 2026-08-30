@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fieldmatch Editable Components"
+  short_description: "Integrate editable text and media with Fieldmatch"
+  default_prompt: "Use $fieldmatch-editable-components to connect this interface to the Fieldmatch visual editor."
