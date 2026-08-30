@@ -21,7 +21,7 @@ async function hasDirectDependency() {
   try {
     const manifest = JSON.parse(await readFile(resolve(targetRoot, 'package.json'), 'utf8'))
     return ['dependencies', 'devDependencies', 'optionalDependencies']
-      .some((key) => manifest[key]?.['@open-mind/editor-sdk'])
+      .some((key) => manifest[key]?.['@open_mind/editor-sdk'])
   } catch {
     return false
   }
