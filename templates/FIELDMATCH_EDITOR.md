@@ -1,6 +1,6 @@
 # Fieldmatch editor integration
 
-This file is the project-specific source of truth for content connected to `@fieldmatch/editor-sdk`. Keep it current whenever editable content is added, renamed, moved, or removed. Do not place tokens or secrets here.
+This file is the project-specific source of truth for content connected to `@open-mind/editor-sdk`. Keep it current whenever editable content is added, renamed, moved, or removed. Do not place tokens or secrets here.
 
 ## Project configuration
 

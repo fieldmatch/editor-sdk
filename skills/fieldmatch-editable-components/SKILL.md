@@ -1,6 +1,6 @@
 ---
 name: fieldmatch-editable-components
-description: Integrate or update React and Next.js components that should be editable through @fieldmatch/editor-sdk. Use when creating editable text, headings, descriptions, button labels, links, images, videos, or page-level Fieldmatch content wiring. Do not use for layout-only or backend-only changes.
+description: Integrate or update React and Next.js components that should be editable through @open-mind/editor-sdk. Use when creating editable text, headings, descriptions, button labels, links, images, videos, or page-level Fieldmatch content wiring. Do not use for layout-only or backend-only changes.
 ---
 
 # Fieldmatch Editable Components

@@ -5,7 +5,7 @@
 Fetch content on the server and merge it with local defaults. Public requests use `published`; only authenticated preview flows may request `draft` with a server-only token.
 
 ```tsx
-import { getSiteContent } from '@fieldmatch/editor-sdk/server'
+import { getSiteContent } from '@open-mind/editor-sdk/server'
 
 const defaults = {
   'home.hero.title': 'A reliable local title',
@@ -94,7 +94,7 @@ The editable value is a direct HTTP(S) video URL. Video upload, source arrays, c
 
 - Determine preview mode on the server through an authenticated route or signed token.
 - Pass only the content snapshot and public editor origin to browser components.
-- Add the exact editor origin to CSP with `editorFrameAncestors(editorOrigin)` from `@fieldmatch/editor-sdk/security`.
+- Add the exact editor origin to CSP with `editorFrameAncestors(editorOrigin)` from `@open-mind/editor-sdk/security`.
 - Never use `frame-ancestors *` and never expose a CMS write token in `NEXT_PUBLIC_*`.
 
 ## Revalidation

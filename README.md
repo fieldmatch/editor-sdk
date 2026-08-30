@@ -1,11 +1,11 @@
-# @fieldmatch/editor-sdk
+# @open-mind/editor-sdk
 
 Publicly downloadable React and Next.js integration SDK for the Fieldmatch visual editor. The package contains only the website-side adapter; access to customer sites and content remains protected by the Fieldmatch CMS authentication and authorization layer.
 
 ## Install
 
 ```bash
-npm install @fieldmatch/editor-sdk
+npm install @open-mind/editor-sdk
 ```
 
 No npm token or custom registry is required. Installation also:
@@ -25,7 +25,7 @@ Set `FIELDMATCH_SKIP_AGENT_SETUP=1` to opt out of generating agent files.
 ## Fetch content on the server
 
 ```tsx
-import { getSiteContent } from '@fieldmatch/editor-sdk/server'
+import { getSiteContent } from '@open-mind/editor-sdk/server'
 
 const response = await getSiteContent({
   siteId: process.env.NEXT_PUBLIC_FIELDMATCH_SITE_ID!,
@@ -41,7 +41,7 @@ Normal traffic should use published content. Draft mode requires a server-only p
 ## Add the provider
 
 ```tsx
-import { EditorProvider } from '@fieldmatch/editor-sdk/client'
+import { EditorProvider } from '@open-mind/editor-sdk/client'
 
 <EditorProvider
   siteId={process.env.NEXT_PUBLIC_FIELDMATCH_SITE_ID!}
@@ -63,7 +63,7 @@ import {
   EditableLink,
   EditableText,
   EditableVideo,
-} from '@fieldmatch/editor-sdk/client'
+} from '@open-mind/editor-sdk/client'
 
 <EditableText id="home.hero.title" page="home" label="Hero title">
   <h1>Your local fallback title</h1>

@@ -17,7 +17,7 @@ describe('agent asset installer', () => {
     const project = await mkdtemp(resolve(tmpdir(), 'fieldmatch-sdk-'))
     temporaryDirectories.push(project)
     await writeFile(resolve(project, 'package.json'), JSON.stringify({
-      dependencies: { '@fieldmatch/editor-sdk': '^0.2.0' },
+      dependencies: { '@open-mind/editor-sdk': '^0.2.0' },
     }))
     await writeFile(resolve(project, 'AGENTS.md'), '# Existing project rules\n\nKeep this line.\n')
 

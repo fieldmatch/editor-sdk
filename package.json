@@ -1,5 +1,5 @@
 {
-  "name": "@fieldmatch/editor-sdk",
+  "name": "@open-mind/editor-sdk",
   "version": "0.2.0",
   "description": "Public integration SDK for connecting React and Next.js sites to the Fieldmatch visual editor.",
   "type": "module",
@@ -11,7 +11,7 @@
     "./security": { "types": "./dist/security.d.ts", "import": "./dist/security.js" }
   },
   "bin": {
-    "fieldmatch-editor-sdk-init": "./scripts/install-agent-assets.mjs"
+    "fieldmatch-editor-sdk-init": "scripts/install-agent-assets.mjs"
   },
   "files": [
     "dist",
