@@ -18,7 +18,7 @@ CMS_INTERNAL_URL=https://fieldmatch-canvas-cms.vercel.app
 REVALIDATION_SECRET=a-shared-secret-configured-in-the-site-record
 ```
 
-It also:
+For a Next.js App Router project, it also creates `app/api/revalidate/route.ts` when that route is absent. Configure the matching revalidation URL and secret in the site's Fieldmatch record. It also:
 
 - installs the repository skill at `.agents/skills/fieldmatch-editable-components`;
 - creates `FIELDMATCH_EDITOR.md`, the integration registry and checklist; and

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -49,6 +49,26 @@ async function ensureEnvironmentFile() {
   }
 }
 
+async function ensureNextRevalidationRoute() {
+  for (const applicationRoot of ['app', 'src/app']) {
+    const routeTarget = resolve(targetRoot, applicationRoot, 'api/revalidate/route.ts')
+    try {
+      await readFile(routeTarget, 'utf8')
+      return 'existing'
+    } catch {
+      try {
+        if (!(await stat(resolve(targetRoot, applicationRoot))).isDirectory()) continue
+      } catch {
+        continue
+      }
+      await mkdir(dirname(routeTarget), { recursive: true })
+      await cp(resolve(packageRoot, 'templates/next-revalidate-route.ts'), routeTarget)
+      return 'created'
+    }
+  }
+  return 'not-next-app-router'
+}
+
 async function install() {
   if (process.env.FIELDMATCH_SKIP_AGENT_SETUP === '1') return
   if (targetRoot === packageRoot) return
@@ -62,6 +82,7 @@ async function install() {
   })
 
   await ensureEnvironmentFile()
+  const revalidationRoute = await ensureNextRevalidationRoute()
 
   const guideTarget = resolve(targetRoot, 'FIELDMATCH_EDITOR.md')
   try {
@@ -88,7 +109,8 @@ async function install() {
   }
   await writeFile(agentsTarget, agents)
 
-  process.stdout.write('[Fieldmatch] Installed the required agent skill, integration instructions, and missing .env.local entries. Fill NEXT_PUBLIC_FIELDMATCH_SITE_ID and REVALIDATION_SECRET, then restart your coding agent.\n')
+  const routeMessage = revalidationRoute === 'created' ? ' Added app/api/revalidate/route.ts.' : revalidationRoute === 'existing' ? ' Reused the existing revalidation route.' : ''
+  process.stdout.write(`[Fieldmatch] Installed the required agent skill, integration instructions, and missing .env.local entries.${routeMessage} Fill NEXT_PUBLIC_FIELDMATCH_SITE_ID and REVALIDATION_SECRET, then restart your coding agent.\n`)
 }
 
 install().catch((error) => {
