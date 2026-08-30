@@ -5,16 +5,16 @@ description: Integrate or update React and Next.js components that should be edi
 
 # Fieldmatch Editable Components
 
-Connect deliberately chosen website content to Fieldmatch while preserving the site's structure, design, accessibility, and local fallbacks.
+Connect every visitor-visible text, link, image, and video to Fieldmatch while preserving the site's structure, design, accessibility, and local fallbacks.
 
 ## Workflow
 
-1. Read `FIELDMATCH_EDITOR.md`. If it is absent, create it from the SDK's documented project guide structure before integrating fields.
+1. This skill is mandatory whenever a visitor-visible text, link, image, or video is created or changed. Read `FIELDMATCH_EDITOR.md` first. If it is absent, run `npx fieldmatch-editor-sdk-init` before integrating fields.
 2. Inspect the installed SDK version, existing server content fetch, preview handling, and nearest `EditorProvider`. Reuse one provider around the editable page area; never add a provider per field.
-3. Identify only content explicitly intended for customer editing. Keep layout, CSS, component behavior, authorization, prices, calculated values, and application state in code unless the requirement expressly includes them.
+3. Wrap every visitor-visible text, link, image, and video. Keep layout, CSS, component behavior, authorization, prices, calculated values, and application state in code, but still wrap the visible labels, copy, links, images, and videos that those features render.
 4. Assign each field a stable, unique ID in `page.section.element` form. Do not silently rename or reuse IDs. An ID rename is a content migration.
 5. Choose the matching SDK component and preserve the original DOM semantics, classes, accessibility attributes, behavior, and meaningful local fallback.
-6. Update the field registry in `FIELDMATCH_EDITOR.md` with the ID, page, type, source component, fallback, and limitations.
+6. Update the field registry in `FIELDMATCH_EDITOR.md` with every ID, page, type, source component, fallback, and limitation.
 7. Verify normal rendering, editor selection, draft persistence, publish behavior, revalidation, and secret handling.
 
 ## Map content to components

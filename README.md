@@ -5,10 +5,20 @@ Publicly downloadable React and Next.js integration SDK for the Fieldmatch visua
 ## Install
 
 ```bash
-npm install @open_mind/editor-sdk
+npm install @open_mind/editor-sdk@0.2.1
+npx fieldmatch-editor-sdk-init
 ```
 
-No npm token or custom registry is required. Installation also:
+No npm token or custom registry is required. The initializer also creates or supplements `.env.local` without overwriting existing values. Fill in:
+
+```ini
+NEXT_PUBLIC_FIELDMATCH_SITE_ID=your-site-id
+NEXT_PUBLIC_FIELDMATCH_EDITOR_ORIGIN=https://fieldmatch-canvas-editor.vercel.app
+CMS_INTERNAL_URL=https://fieldmatch-canvas-cms.vercel.app
+REVALIDATION_SECRET=a-shared-secret-configured-in-the-site-record
+```
+
+It also:
 
 - installs the repository skill at `.agents/skills/fieldmatch-editable-components`;
 - creates `FIELDMATCH_EDITOR.md`, the integration registry and checklist; and
@@ -98,7 +108,7 @@ Field IDs are persistent content keys. Use stable names such as `page.section.el
 
 Image fields support the Fieldmatch media library. Video fields currently accept a direct HTTP(S) URL; this version does not upload video files.
 
-See the generated `FIELDMATCH_EDITOR.md` and use the `$fieldmatch-editable-components` skill for the full integration workflow, CSP, preview, and verification guidance.
+The `$fieldmatch-editable-components` skill is mandatory whenever adding or changing visitor-visible text, links, images, or videos. It ensures every such item is wrapped using the matching SDK component. See the generated `FIELDMATCH_EDITOR.md` for the full integration workflow, CSP, preview, and verification guidance.
 
 ## License
 

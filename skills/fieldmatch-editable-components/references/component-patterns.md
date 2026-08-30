@@ -1,5 +1,11 @@
 # Fieldmatch component patterns
 
+## Required coverage
+
+Wrap every visitor-visible text, link, image, and video with the corresponding SDK component. Keep only layout, styling, interactivity, authorization, calculations, and state in application code. If one of those features renders visible copy or media, wrap that visible value too.
+
+Run `npx fieldmatch-editor-sdk-init` before integration. It creates or supplements `.env.local` with `NEXT_PUBLIC_FIELDMATCH_SITE_ID`, `NEXT_PUBLIC_FIELDMATCH_EDITOR_ORIGIN`, `CMS_INTERNAL_URL`, and `REVALIDATION_SECRET`; supply the deployment-specific values before running the site.
+
 ## Server content and local fallbacks
 
 Fetch content on the server and merge it with local defaults. Public requests use `published`; only authenticated preview flows may request `draft` with a server-only token.
@@ -109,4 +115,3 @@ Publishing should call a protected site endpoint that verifies the shared revali
 4. Confirm the public site has not changed before publishing.
 5. Publish, then confirm revalidation makes the new content public.
 6. Inspect the client bundle and network requests for leaked tokens or secrets.
-

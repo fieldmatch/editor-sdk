@@ -9,12 +9,13 @@ const targetRoot = resolve(process.env.INIT_CWD || process.cwd())
 const force = process.argv.includes('--force')
 const startMarker = '<!-- fieldmatch-editor-sdk:start -->'
 const endMarker = '<!-- fieldmatch-editor-sdk:end -->'
+const environmentTemplate = `# Fieldmatch visual-editor configuration\n# Fill the blank values. Keep this file out of version control.\nNEXT_PUBLIC_FIELDMATCH_SITE_ID=\nNEXT_PUBLIC_FIELDMATCH_EDITOR_ORIGIN=https://fieldmatch-canvas-editor.vercel.app\nCMS_INTERNAL_URL=https://fieldmatch-canvas-cms.vercel.app\nREVALIDATION_SECRET=\n`
 const managedBlock = `${startMarker}
 ## Fieldmatch editable content
 
-When creating or changing content that should be editable through Fieldmatch, use the \`$fieldmatch-editable-components\` skill installed at \`.agents/skills/fieldmatch-editable-components\`.
+**Mandatory:** before creating or changing any visitor-visible text, link, image, or video, read and use the \`$fieldmatch-editable-components\` skill installed at \`.agents/skills/fieldmatch-editable-components\`. Wrap every such item with the matching Fieldmatch SDK component.
 
-Read and maintain \`FIELDMATCH_EDITOR.md\` as the integration registry. Only content explicitly intended for customer editing should use the SDK; keep layout, styling, behavior, authorization, prices, and application state in code unless requirements say otherwise.
+Read and maintain \`FIELDMATCH_EDITOR.md\` as the integration registry. Keep layout, styling, interaction behavior, authorization, calculations, and application state in code; do not use those as a reason to leave their visible text, links, images, or videos unwrapped.
 ${endMarker}`
 
 async function hasDirectDependency() {
@@ -24,6 +25,27 @@ async function hasDirectDependency() {
       .some((key) => manifest[key]?.['@open_mind/editor-sdk'])
   } catch {
     return false
+  }
+}
+
+async function ensureEnvironmentFile() {
+  const environmentTarget = resolve(targetRoot, '.env.local')
+  let existing = ''
+  try {
+    existing = await readFile(environmentTarget, 'utf8')
+  } catch {
+    // Start with the managed defaults when the project has no local environment file.
+  }
+
+  const missing = environmentTemplate
+    .split('\n')
+    .filter((line) => line && !line.startsWith('#'))
+    .filter((line) => !new RegExp(`^${line.split('=')[0]}=`, 'm').test(existing))
+
+  if (!existing) {
+    await writeFile(environmentTarget, environmentTemplate)
+  } else if (missing.length) {
+    await writeFile(environmentTarget, `${existing.trimEnd()}\n\n# Fieldmatch visual-editor configuration\n${missing.join('\n')}\n`)
   }
 }
 
@@ -38,6 +60,8 @@ async function install() {
     recursive: true,
     force: true,
   })
+
+  await ensureEnvironmentFile()
 
   const guideTarget = resolve(targetRoot, 'FIELDMATCH_EDITOR.md')
   try {
@@ -64,11 +88,10 @@ async function install() {
   }
   await writeFile(agentsTarget, agents)
 
-  process.stdout.write('[Fieldmatch] Installed agent skill and integration instructions. Restart your coding agent so it reloads AGENTS.md.\n')
+  process.stdout.write('[Fieldmatch] Installed the required agent skill, integration instructions, and missing .env.local entries. Fill NEXT_PUBLIC_FIELDMATCH_SITE_ID and REVALIDATION_SECRET, then restart your coding agent.\n')
 }
 
 install().catch((error) => {
   process.stderr.write(`[Fieldmatch] Agent setup skipped: ${error instanceof Error ? error.message : String(error)}\n`)
   process.exitCode = 0
 })
-

@@ -1,6 +1,6 @@
 {
   "name": "@open_mind/editor-sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Public integration SDK for connecting React and Next.js sites to the Fieldmatch visual editor.",
   "type": "module",
   "sideEffects": false,
